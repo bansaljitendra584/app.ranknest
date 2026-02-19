@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: scrapper-web
+    env: python
+    plan: free
+    root: scrapper
+    branch: main
+    autoDeploy: true
+    buildCommand: python -m pip install --upgrade pip && pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 1
+    envVars:
+      - key: SECRET_KEY
+        value: ""
